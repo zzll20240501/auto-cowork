@@ -1,0 +1,31 @@
+# 任何真实凭据都不进仓库
+*.key
+*.pem
+*.pfx
+.env
+.env.*
+secrets/
+.secrets/
+
+# 运行时状态与产物（含花费与调用记录）
+*.session.json
+*.session.json.lock
+*.lock
+*.stale-*
+*.fallback.txt
+*.tmp-*
+
+# 一次激活的临时产物
+review*.md
+verify*.md
+audit*.md
+!NOTES.md
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 依赖（本项目无依赖，防止误提交）
+node_modules/

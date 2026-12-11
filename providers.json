@@ -1,0 +1,133 @@
+{
+    "_meta":  {
+                  "note":  "provider 注册表：只记端点/模型/密钥位置，绝不存密钥。密钥用文件（keyFile）或环境变量 COWORK_KEY_\u003c大写别名\u003e。api=openai 表示 OpenAI 兼容的 /chat/completions；api=custom 表示协议不同、本引擎不支持，需另写适配层。verified=true 表示本机实际打过电话；false 表示端点与模型名取自官方文档但未实测，首次使用请先小额试。",
+                  "checked":  "2026-12-10"
+              },
+    "kimi":  {
+                 "baseUrl":  "https://api.moonshot.cn/v1",
+                 "model":  "kimi-k3.1-pro",
+                 "keyFile":  "~/.dsh/secrets/kimi.key",
+                 "api":  "openai",
+                 "verified":  true,
+                 "models":  [
+                                "kimi-k3.1-pro"
+                            ]
+             },
+    "gpt":  {
+                "baseUrl":  "https://api.openai.com/v1",
+                "model":  "gpt-4o-mini",
+                "keyFile":  "~/.dsh/secrets/openai.key",
+                "api":  "openai",
+                "verified":  false,
+                "models":  [
+                               "gpt-4o",
+                               "gpt-4o-mini",
+                               "gpt-4.1",
+                               "gpt-4.1-mini"
+                           ]
+            },
+    "claude":  {
+                   "baseUrl":  "https://api.anthropic.com/v1",
+                   "model":  "claude-sonnet-4-20250514",
+                   "keyFile":  "~/.dsh/secrets/anthropic.key",
+                   "api":  "custom",
+                   "verified":  false,
+                   "note":  "Anthropic 原生 Messages 协议：用 x-api-key 头、system 单独字段、必填 max_tokens，与 OpenAI 的 /chat/completions 不兼容；本引擎直连会失败，需要适配层",
+                   "models":  [
+                                  "claude-sonnet-4-20250514",
+                                  "claude-opus-4-20250514",
+                                  "claude-3-5-haiku-20241022"
+                              ]
+               },
+    "gemini":  {
+                   "baseUrl":  "https://generativelanguage.googleapis.com/v1beta/openai",
+                   "model":  "gemini-2.0-flash",
+                   "keyFile":  "~/.dsh/secrets/google.key",
+                   "api":  "openai",
+                   "verified":  false,
+                   "note":  "走 Google 的 OpenAI 兼容端点；密钥是 AI Studio 的 API key",
+                   "models":  [
+                                  "gemini-2.0-flash",
+                                  "gemini-1.5-pro",
+                                  "gemini-1.5-flash"
+                              ]
+               },
+    "qwen":  {
+                 "baseUrl":  "https://dashscope.aliyuncs.com/compatible-mode/v1",
+                 "model":  "qwen-plus",
+                 "keyFile":  "~/.dsh/secrets/dashscope.key",
+                 "api":  "openai",
+                 "verified":  false,
+                 "note":  "阿里云百炼 DashScope 的 compatible-mode",
+                 "models":  [
+                                "qwen-plus",
+                                "qwen-max",
+                                "qwen-turbo",
+                                "qwen-long"
+                            ]
+             },
+    "deepseek":  {
+                     "baseUrl":  "https://api.deepseek.com/v1",
+                     "model":  "deepseek-chat",
+                     "keyFile":  "~/.dsh/secrets/deepseek.key",
+                     "api":  "openai",
+                     "verified":  false,
+                     "models":  [
+                                    "deepseek-chat",
+                                    "deepseek-reasoner"
+                                ]
+                 },
+    "glm":  {
+                "baseUrl":  "https://open.bigmodel.cn/api/paas/v4",
+                "model":  "glm-4-plus",
+                "keyFile":  "~/.dsh/secrets/zhipu.key",
+                "api":  "openai",
+                "verified":  false,
+                "note":  "智谱 GLM 的 v4 接口；模型名随版本变化，调用前用 --list-providers 核对",
+                "models":  [
+                               "glm-4-plus",
+                               "glm-4-air",
+                               "glm-4-flash",
+                               "glm-4-long"
+                           ]
+            },
+    "doubao":  {
+                   "baseUrl":  "https://ark.cn-beijing.volces.com/api/v3",
+                   "model":  "doubao-pro-32k",
+                   "keyFile":  "~/.dsh/secrets/volcengine.key",
+                   "api":  "openai",
+                   "verified":  false,
+                   "note":  "火山方舟 Ark：多数账号要求 model 填「推理接入点」ID（ep- 开头），不是模型名；先到控制台创建接入点",
+                   "models":  [
+                                  "doubao-pro-32k",
+                                  "doubao-pro-128k",
+                                  "doubao-lite-32k"
+                              ]
+               },
+    "hunyuan":  {
+                    "baseUrl":  "https://api.hunyuan.cloud.tencent.com/v1",
+                    "model":  "hunyuan-turbos-latest",
+                    "keyFile":  "~/.dsh/secrets/hunyuan.key",
+                    "api":  "openai",
+                    "verified":  false,
+                    "note":  "腾讯混元 OpenAI 兼容端点；密钥为控制台的 API Key（非 SecretId/SecretKey）",
+                    "models":  [
+                                   "hunyuan-turbos-latest",
+                                   "hunyuan-pro",
+                                   "hunyuan-standard",
+                                   "hunyuan-lite"
+                               ]
+                },
+    "grok":  {
+                 "baseUrl":  "https://api.x.ai/v1",
+                 "model":  "grok-2-latest",
+                 "keyFile":  "~/.dsh/secrets/xai.key",
+                 "api":  "openai",
+                 "verified":  false,
+                 "note":  "xAI；模型代际更新快，调用前核对官方模型列表",
+                 "models":  [
+                                "grok-2-latest",
+                                "grok-beta"
+                            ]
+             }
+}

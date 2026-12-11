@@ -1,0 +1,9 @@
+{
+  "_meta": {
+    "unit": "元 / 1M tokens",
+    "source": "https://platform.kimi.com/docs/pricing/chat （国内站人民币价）",
+    "checked": "2026-12-09",
+    "note": "K3 系列的缓存写入按 TTL 单独计费，usage 里区分不出来，估算时按普通输入价计；实扣以账户余额变动为准"
+  },
+  "kimi-k3.1-pro": { "in": 13, "out": 68, "cacheHit": 1.3 }
+}
