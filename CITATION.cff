@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or its protocol, please cite it as below."
+title: "auto-cowork"
+abstract: >-
+  One-shot cross-model cowork protocol (Two-Call Review Protocol): the main agent
+  solves the task independently, a second model reviews the logic without seeing
+  the draft, and the main agent verifies the key disagreements before delivery.
+  Personal, independent project; not affiliated with or endorsed by any institution.
+type: software
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-10
+repository-code: "https://github.com/zzll20240501/auto-cowork"
+authors:
+  - family-names: "Zhang"
+    given-names: "Liang"
+    orcid: "https://orcid.org/0000-0003-4396-9199"
