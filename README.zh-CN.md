@@ -25,6 +25,8 @@
 不绑定厂商：`providers.json` 里登记了十个别名（`kimi`、`gpt`、`claude`、`deepseek`、`qwen`、`glm`、`doubao`、`hunyuan`、`grok`、`gemini`），每个写了端点和密钥位置。
 其中只有 `kimi` 经作者端到端实测，其余按厂商文档登记，首次用请带小额 `--max-spend` 试一次。
 
+**默认模型**：`kimi-k3.2-flash`（2026-12-30 起；之前是 `kimi-k3.1-pro`）。已验证可调用、回归通过，但**尚未**与 k3.1-pro 做同题质量对比。切回：`--model kimi-k3.1-pro`（优先级最高）或 `KIMI_MODEL=kimi-k3.1-pro`。
+
 ## 安装：让 agent 自己装
 
 把下面这句直接发给你的 agent（任何能执行 shell 的 harness 都行）：

@@ -20,6 +20,8 @@ The point is not "ask one more model". The point is making review **auditable** 
 
 Nothing here is bound to a vendor: `providers.json` lists ten aliases (`kimi`, `gpt`, `claude`, `deepseek`, `qwen`, `glm`, `doubao`, `hunyuan`, `grok`, `gemini`) with each one's endpoint and where its key is read from. Only `kimi` is verified end-to-end by the author; the rest are registered from vendor docs and should be smoke-tested with a small `--max-spend` first.
 
+**Default model:** `kimi-k3.2-flash` (since 2026-12-30; previously `kimi-k3.1-pro`). We have verified it is callable and passes the regression suite, but have **not** compared its review quality with k3.1-pro on the same questions. To go back: `--model kimi-k3.1-pro` (highest priority) or `KIMI_MODEL=kimi-k3.1-pro`.
+
 ## Install — let your agent do it
 
 Paste this to your agent (any harness that can run shell commands):

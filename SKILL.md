@@ -371,7 +371,7 @@ start self cowork: does this conclusion overreach its evidence?
 - **模型怎么选**（每家都有很多模型，本技能只做逻辑复核，不写长文、不检索）：
   1. **默认取"中档主力"，不取旗舰**——旗舰贵 3–10 倍，而复核需要的是"能读懂论证并挑错"，多花的钱买不到对应增益。各家默认值写在 `providers.json` 的 `model` 字段里，可随时改。
   2. **改单次**：`--model <id>`（优先级最高）。
-  3. **改该厂商的常用值**：环境变量 `COWORK_MODEL_<大写别名>`，例如 `COWORK_MODEL_GLM=glm-4-air`。
+  3. **改该厂商的常用值**：环境变量 `COWORK_MODEL_<大写别名>`，例如 `COWORK_MODEL_GLM=glm-4-air`。（**只在同时给了 `--provider <别名>` 时才被读取**；不带 `--provider` 时默认走内置 kimi，此变量不生效——要用 `--model` 或 `KIMI_MODEL=`。）
   4. **改长期默认**：直接改 `providers.json` 里那条的 `model`。
   5. **踩错会提示**：模型名不在该厂商登记的列表里时警告一句（不阻断，因为模型更新快）；估算时若无单价则显示"未知"。每次调用的日志都打印 `model=… (from …)`，写明来源是内置、providers.json、环境变量还是命令行——**永远知道这次用的到底是哪个模型**。
   6. 省钱顺序：先用便宜的档跑通流程 → 结论重要时再换旗舰；别反过来。
@@ -380,5 +380,5 @@ start self cowork: does this conclusion overreach its evidence?
 - 回归只维护一份：`selftest.mjs`（跨平台）。本机工作区另有一份 `selftest.ps1`，**不随仓库发布**——它内部也是调 node，机器上没有 node 照样跑不了，且双份等价实现已经两次不同步，删掉以免误导。注意：本机 DSH 沙箱禁止 node 再 spawn 子进程，所以 `selftest.mjs` 要在 WSL 或普通终端里跑。
 - 收尾巡检：`node ...\cowork.mjs --session-list "<工作区>\auto-cowork"` 一次看完全部状态文件（完成/尝试、花费、是否收口、是否陈旧），陈旧未收口的确认后删除；`--session-report <文件>` 生成可直接粘贴的运行记录。
 - 退出码：0 成功；2 参数／输入错误（含 `--strict-chars` 超限、路径不存在、二进制文件、**状态机拒绝**）；3 无密钥；4 API／网络错误（401 密钥、402 余额、400 超上下文）或"部分产出·未完成"。
-- 默认模型 `kimi-k3.2-flash`。要换别的模型（如 `kimi-k3`）**先在 `prices.json` 补单价**，否则估算显示"未知"。
+- 默认模型 `kimi-k3.2-flash`（2026-12-30 起；更早是 `kimi-k3.1-pro`）。**只验证了可调用与回归通过，尚未与 k3.1-pro 做同题质量对比。** 切回 pro：`--model kimi-k3.1-pro`（优先级最高）或设 `KIMI_MODEL=kimi-k3.1-pro`。要换别的模型（如 `kimi-k3`）**先在 `prices.json` 补单价**，否则估算显示"未知"。
 - 已知坑：额度给小会 `finish=length` 且正文为空（2048/6144 都实测撞过），额度要给足但用不掉不收费；余额实扣有结算延迟；提权进程创建过的目录对沙箱是只读的；默认推理强度下长任务可能超时，超时也会计费。
