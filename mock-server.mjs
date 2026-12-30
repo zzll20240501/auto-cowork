@@ -29,8 +29,8 @@ const server = http.createServer((req, res) => {
     // 完全不返回 usage：验证"花费未知"不会被打成 0 元
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' });
     const send = (obj) => res.write('data: ' + JSON.stringify(obj) + '\n\n');
-    send({ model: 'kimi-k3.1-pro', choices: [{ delta: { content: '没有用量的回答' }, index: 0 }] });
-    send({ model: 'kimi-k3.1-pro', choices: [{ delta: {}, finish_reason: 'stop' }] });
+    send({ model: 'kimi-k3.2-flash', choices: [{ delta: { content: '没有用量的回答' }, index: 0 }] });
+    send({ model: 'kimi-k3.2-flash', choices: [{ delta: {}, finish_reason: 'stop' }] });
     res.end();
     return;
   }

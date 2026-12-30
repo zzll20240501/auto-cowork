@@ -505,7 +505,7 @@ console.log('[40] provider catalog breadth');
 console.log('[41] model selection and provenance');
 {
   const dflt = runNode(['--version']);
-  ok(dflt.text.includes('model=kimi-k3.1-pro') && dflt.text.includes('(from built-in)'), 'default model comes from built-in');
+  ok(dflt.text.includes('model=kimi-k3.2-flash') && dflt.text.includes('(from built-in)'), 'default model comes from built-in');
   const cli = runNode(['--model', 'gpt-4o', '--version']);
   ok(cli.text.includes('model=gpt-4o') && cli.text.includes('(from --model)'), '--model is highest priority');
   const prov = runNode(['--provider', 'glm', '--version']);

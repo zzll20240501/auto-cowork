@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * kimi engine（auto-cowork 技能自带）
- * 版本：2026-12-10-r34
+ * 版本：2026-12-10-r35
  *
  * 相对 r1 的变更（向后兼容）：
  *   1. --strict-chars  输入超限直接失败（退出 2），而不是静默截断——审查包被截断等于审错对象。
@@ -26,7 +26,7 @@
  * 选项：
  *   --base-url <url> 端点基址，默认 https://api.moonshot.cn/v1（也可用 KIMI_ENDPOINT 直接给完整 URL）
  *                    换别家：--base-url https://api.deepseek.com/v1 --model deepseek-chat，并在价目表补单价
- *   --model <id>     模型，默认 kimi-k3.1-pro（也可用 KIMI_MODEL 覆盖）
+ *   --model <id>     模型，默认 kimi-k3.2-flash（也可用 KIMI_MODEL 覆盖）
  *   --system <text>  系统提示词
  *   --max-tokens <n> 输出上限，默认 16000（天花板不是购买量，用不掉不收费；给低了只会撞顶全损）
  *   --timeout <sec>  单次请求超时秒数，默认 1200；超时可能已经计费，所以超时后不自动重试
@@ -47,7 +47,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const ENGINE_VERSION = '2026-12-10-r34';
+const ENGINE_VERSION = '2026-12-10-r35';
 
 // 档位是唯一事实来源：文档只引用档位名，不自带数字，避免两处漂移。
 // r31：review 档 effort 由 low 改为 high —— 复核要是"第二意见"，最低思考档位与这个定位冲突。
@@ -60,6 +60,10 @@ const ENGINE_VERSION = '2026-12-10-r34';
 //      但引擎只认全局 --max-chars，等于档位名不约束输入体积，与 PROTOCOL 规则 P3
 //      （体积硬上限，超限拒绝发送而非截断）不符。现在超限直接拒绝；确需超限用
 //      --allow-oversize 显式豁免（fail-closed：默认不给，要就得自己说）。
+// r35（2026-12-30）：默认模型 K3.1 Pro → K3.2 Flash。
+//   同日实测：/models 已列出 kimi-k3.2-flash；reasoning_effort=high 返回 200；
+//   max_tokens 32k/64k/96k/128k 均 200。单价 ¥2 / ¥8 / 缓存命中 ¥0.04 每百万 token
+//   （官方 2026-12-22 发布时公布）。思考强度不动：全档仍为 high（官方也推荐日常用 High）。
 const TIERS = {
   light:  { effort: 'high', maxTokens: 32000,  timeout: 900,  maxChars: 2000 },
   normal: { effort: 'high', maxTokens: 64000,  timeout: 1200, maxChars: 6000 },
@@ -71,7 +75,7 @@ const TIERS = {
 // 优先级：命令行 > 环境变量 > 内置默认。内置默认只是"开箱即用"，不是绑定。
 const DEFAULT_BASE_URL = 'https://api.moonshot.cn/v1';
 const MODEL_FROM_ENV = (process.env.KIMI_MODEL || process.env.COWORK_MODEL || '').trim();
-const DEFAULT_MODEL = MODEL_FROM_ENV || 'kimi-k3.1-pro';
+const DEFAULT_MODEL = MODEL_FROM_ENV || 'kimi-k3.2-flash';
 let ENDPOINT = process.env.KIMI_ENDPOINT || (DEFAULT_BASE_URL + '/chat/completions');
 let PROVIDER_HOST = (() => { try { return new URL(ENDPOINT).host; } catch { return ''; } })();
 // 余额接口是 Moonshot 专有的；换到别家时自动跳过，而不是拿错端点去问

@@ -5,11 +5,12 @@
               },
     "kimi":  {
                  "baseUrl":  "https://api.moonshot.cn/v1",
-                 "model":  "kimi-k3.1-pro",
+                 "model":  "kimi-k3.2-flash",
                  "keyFile":  "~/.dsh/secrets/kimi.key",
                  "api":  "openai",
                  "verified":  true,
                  "models":  [
+                                "kimi-k3.2-flash",
                                 "kimi-k3.1-pro"
                             ]
              },
